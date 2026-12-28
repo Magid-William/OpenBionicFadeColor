@@ -1,0 +1,8 @@
+# Default configuration for the OpenBionicFade project
+base_family: "Geist"  # or "Inter" for alternate profile
+base_weight: "Regular"  # Thin (100), ExtraLight (200), Light (300), Regular (400), Medium (500), SemiBold (600), Bold (700), ExtraBold (800), Black (900)
+alpha_default: 115  # CPAL default alpha (0-255)
+fixation_cap_default: 7  # K max anchors cap
+fixation_gmax_default: 8  # G_max slide distance
+anchor_mode: "spoken_quota"  # or "slide" for V0
+preserve_advance: true

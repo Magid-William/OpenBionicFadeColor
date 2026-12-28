@@ -1,0 +1,206 @@
+/* OpenBionicFade Specimen Styles */
+
+/* @font-face for the OpenBionicFade */
+@font-face {
+    font-family: 'OpenBionicFade';
+    src: url('../build/fonts/OpenBionicFade-web.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* @font-palette-values for COLR v0 palette overrides */
+@font-palette-values --openbionicfade-fade {
+    font-family: 'OpenBionicFade';
+    base-palette: 0;
+    override-colors: 0 rgb(30 30 30 / 0.45);
+}
+
+@font-palette-values --openbionicfade-fade-dark {
+    font-family: 'OpenBionicFade';
+    base-palette: 0;
+    override-colors: 0 rgb(224 224 224 / 0.45);
+}
+
+/* Apply the font and palette */
+body {
+    font-family: 'OpenBionicFade', sans-serif;
+    font-palette: --openbionicfade-fade;
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
+}
+
+body.dark {
+    font-palette: --openbionicfade-fade-dark;
+}
+
+/* Web profile default: fixation on, fade active */
+body.openbionicfade-web {
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "fast" 1;
+}
+
+/* Fade alpha slider control via CSS custom property */
+body {
+    --fade-alpha: 0.45;
+}
+
+/* Fixation toggle */
+body.fixation-on {
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0, "fast" 1;
+}
+
+body.fixation-off {
+    font-feature-settings: "calt" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: font-palette 0s !important;
+    }
+    .fade-slider {
+        appearance: none;
+        background: linear-gradient(var(--fade-alpha), var(--fade-alpha));
+    }
+}
+
+/* Dark mode */
+body.dark {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+body.dark .sample-text {
+    color: #e0e0e0;
+}
+
+body.light {
+    background-color: #f5f5f5;
+    color: #202020;
+}
+
+body.light .sample-text {
+    color: #202020;
+}
+
+/* Comparison view */
+.comparison {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.comparison div {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Text areas */
+.text-areas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.text-areas textarea {
+    width: 100%;
+    padding: 8px;
+    font-family: 'OpenBionicFade', monospace;
+    font-size: 16px;
+}
+
+/* Controls */
+.controls {
+    background: #f8f8f8;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.controls h2 {
+    margin-top: 0;
+    color: #333;
+}
+
+/* Range input styling */
+.fade-slider {
+    width: 100%;
+    height: 8px;
+    -webkit-appearance: none;
+    background: #ddd;
+}
+
+.fade-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: #333;
+    cursor: pointer;
+}
+
+/* Font family selector */
+.font-select {
+    padding: 8px;
+    margin-bottom: 16px;
+}
+
+/* Fade slider disabled state (master off, or mode has no silence) */
+.fade-slider:disabled {
+    opacity: 0.35;
+}
+
+/* Reduced-motion toggle */
+body.reduced-motion {
+    transition: none !important;
+}
+
+/* Proportional bolding demo */
+.proportional-demo {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.word-ladder {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+.word-ladder li {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.word-ladder li.wide {
+    flex-basis: 100%;
+}
+
+.proportional-demo .len {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.proportional-demo .word {
+    font-size: 20px;
+}
+
+.proportional-demo .silent-line {
+    margin-top: 16px;
+}
+
+/* Sample text */
+.sample-text {
+    font-family: 'OpenBionicFade', sans-serif;
+    min-height: 3em;
+    font-size: 22px;
+    line-height: 1.6;
+}

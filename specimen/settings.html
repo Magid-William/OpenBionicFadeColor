@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenBionicFade Specimen</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>OpenBionicFade Specimen</h1>
+
+        <div class="controls">
+            <h2>Font Family</h2>
+            <select id="fontFamily">
+                <option value="full">OpenBionicFade (Silent + Fixation)</option>
+                <option value="fadeonly">Fade Only</option>
+                <option value="fastonly">Fast Only (fixation only)</option>
+                <option value="base">Base Font</option>
+            </select>
+
+            <h2>Fade Controls</h2>
+            <label>
+                Fade Alpha:
+                <input type="range" id="fadeAlpha" min="0" max="80" step="1" value="50">
+            </label>
+            <span id="fadeAlphaValue">50%</span>
+
+            <label>
+                <input type="checkbox" id="masterFade"> Master Fade Switch
+            </label>
+            <p>(Checked = silent letters faded at slider alpha; unchecked = solid)</p>
+
+            <h2>Fixation Controls</h2>
+            <label>
+                Fixation mode:
+                <select id="fixMode">
+                    <option value="prop" selected>Proportional (fixation-point prefix)</option>
+                    <option value="first">First letter only</option>
+                    <option value="off">Off</option>
+                </select>
+            </label>
+            <p>("prop" = proportional bolding, "fast" = first letter only)</p>
+
+            <h2>Theme</h2>
+            <label>
+                <input type="radio" name="theme" value="light" checked> Light
+            </label>
+            <label>
+                <input type="radio" name="theme" value="dark"> Dark
+            </label>
+
+            <label>
+                <input type="checkbox" id="reducedMotion"> Reduced Motion
+            </label>
+            <p>(Disables palette transitions)</p>
+        </div>
+
+        <section class="proportional-demo">
+            <h2>Proportional Bolding</h2>
+            <p>
+                A <strong>fixation-point prefix</strong> of each word is bold &mdash;
+                the length-dependent curve OpenBionic uses by default (text-vide
+                <em>fixationPoint = 3</em>) &mdash; so longer words get a longer bold
+                opening, always leaving at least one letter plain. A single-letter
+                word is bolded whole, and words longer than 49 letters bold the
+                first 25.
+                Silent letters stay pale and count toward the word length:
+                in <em>knight</em> the pale k takes the first slot, so <em>ni</em> is bold.
+                Choose &ldquo;First letter only&rdquo; or &ldquo;Off&rdquo; under Fixation
+                above to compare against the other modes.
+            </p>
+            <ul class="word-ladder">
+                <li><span class="len">1 letter &middot; 1 bold</span><span class="word">a</span></li>
+                <li><span class="len">2 letters &middot; 1 bold</span><span class="word">an</span></li>
+                <li><span class="len">3 letters &middot; 1 bold</span><span class="word">cat</span></li>
+                <li><span class="len">4 letters &middot; 2 bold</span><span class="word">read</span></li>
+                <li><span class="len">5 letters &middot; 3 bold</span><span class="word">hello</span></li>
+                <li><span class="len">6 letters &middot; 3 bold</span><span class="word">sunset</span></li>
+                <li><span class="len">7 letters &middot; 4 bold</span><span class="word">reading</span></li>
+                <li><span class="len">8 letters &middot; 4 bold</span><span class="word">precious</span></li>
+                <li><span class="len">9 letters &middot; 5 bold</span><span class="word">wonderful</span></li>
+                <li><span class="len">10 letters &middot; 5 bold</span><span class="word">helicopter</span></li>
+                <li><span class="len">11 letters &middot; 6 bold</span><span class="word">information</span></li>
+                <li><span class="len">12 letters &middot; 6 bold</span><span class="word">relationship</span></li>
+                <li class="wide"><span class="len">20 letters &middot; 10 bold</span><span class="word">internationalization</span></li>
+                <li class="wide"><span class="len">29 letters &middot; 15 bold</span><span class="word">floccinaucinihilipilification</span></li>
+            </ul>
+            <p class="silent-line">
+                <span class="len">Silent letters stay pale:</span>
+                <span class="word">knight sign psychology virtue</span>
+            </p>
+        </section>
+
+        <h2>Comparison</h2>
+        <div class="comparison">
+            <div class="plain">Plain Text:</div>
+            <div class="shaped">Shaped Text:</div>
+        </div>
+
+        <div class="text-areas">
+            <textarea id="inputPlain" rows="3" placeholder="Type text here...">The quick brown fox</textarea>
+            <textarea id="inputShaped" rows="3" readonly>Shaped output will appear here</textarea>
+        </div>
+
+        <div class="sample-text" id="sampleText">
+            The quick brown fox jumps over the lazy dog. PATIENCE is a virtue. knight walk sign psychology.
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

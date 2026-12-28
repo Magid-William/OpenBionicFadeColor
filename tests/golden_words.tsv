@@ -1,0 +1,54 @@
+Word	Expected Fades	Expected Anchors	Notes
+hello	eo	-	Standard word
+world	or	-	Standard word
+TEST	ES	-	All caps
+Apple	Ap	-	
+a	b	-	Single letter fades
+b	-	-	
+c	-	-	
+d	-	-	
+e	-	-	
+f	-	-	
+g	-	-	
+h	-	-	
+i	-	-	
+j	-	-	
+k	-	-	
+l	-	-	
+m	-	-	
+n	-	-	
+o	-	-	
+p	-	-	
+q	-	-	
+r	-	-	
+s	-	-	
+t	-	-	
+u	-	-	
+v	-	-	
+w	-	-	
+x	-	-	
+y	-	-	
+z	-	-	
+the	-	-	Function word - never fade
+a	nchors	-	
+who	w	h	WH word: fade h, keep w
+what	w	h	WH word: fade h, keep w
+knight	k	-	Initial kn fade
+knights	k	-	Plural, fade k
+name	n	e	-	'e' after consonant fades
+names	n	s	-	's' fades in plural
+KNIGHT	k	-	Uppercase KN
+phone	oe	-	'phone' keeps 'p', fades 'h' (wait, p-h...)
+when	hn	-	fade 'h', keep 'w'
+this	-	-	'digraph test': sh/ch protected
+chair	ai	-	'tch' trigraph protected
+ship	-	-	'digraph test': sh protects both letters
+phone	p	-	'phone': 'p' keeps, 'h' fades (check CMU)
+when	-	-	'when': fade 'h', keep 'w'
+who	w	h	-	fade 'h', keep 'w'
+this	-	-	protect digraph
+chair	-	-	protect trigraph
+knight	k	-	fade initial k
+knights	k	s	-	fade k, s in plural
+who	w	h	-	fade h, keep w
+what	w	h	-	fade h, keep w

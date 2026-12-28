@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenBionicFade — Settings &amp; Weights</title>
+<style>
+  /* One face per weight, all under the same family name so CSS
+     font-weight selects the base weight. Regular keeps the historic
+     filename; the others insert -<Weight>. */
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 100; src: url('../build/fonts/OpenBionicFade-web-Thin.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 200; src: url('../build/fonts/OpenBionicFade-web-ExtraLight.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 300; src: url('../build/fonts/OpenBionicFade-web-Light.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 400; src: url('../build/fonts/OpenBionicFade-web.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 500; src: url('../build/fonts/OpenBionicFade-web-Medium.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 600; src: url('../build/fonts/OpenBionicFade-web-SemiBold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 700; src: url('../build/fonts/OpenBionicFade-web-Bold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 800; src: url('../build/fonts/OpenBionicFade-web-ExtraBold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFade'; font-weight: 900; src: url('../build/fonts/OpenBionicFade-web-Black.ttf') format('truetype'); font-display: swap; }
+  @font-palette-values --openbionicfade-light {
+    font-family: 'OpenBionicFade';
+    base-palette: 0;
+    override-colors: 0 rgb(30 30 30 / 0.45);
+  }
+  @font-palette-values --openbionicfade-dark {
+    font-family: 'OpenBionicFade';
+    base-palette: 0;
+    override-colors: 0 rgb(224 224 224 / 0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  body {
+    font-family: 'OpenBionicFade', sans-serif;
+    background: #f5f5f5;
+    color: #202020;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .setting {
+    padding: 48px 56px 56px;
+    font-palette: --openbionicfade-light;
+    border-bottom: 1px solid #ddd;
+  }
+  .setting.dark {
+    background: #111111;
+    color: #e0e0e0;
+    font-palette: --openbionicfade-dark;
+    border-bottom-color: #333;
+  }
+  .setting .label {
+    font-family: sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 28px;
+  }
+  .setting .phrase {
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.35;
+    margin: 0 0 20px;
+    overflow-wrap: break-word;
+  }
+  /* Weights rows form a table: fixed label column, aligned sample column. */
+  .weight-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .weight-label {
+    font-family: sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    flex: 0 0 200px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .weight-text { min-width: 0; }
+
+  /* Header with download button (links to the latest GitHub release) */
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 56px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+  }
+  .site-title { font-size: 24px; }
+  .download-btn {
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #f5f5f5;
+    background: #202020;
+    padding: 10px 22px;
+    border-radius: 999px;
+  }
+  .download-btn:hover { background: #000; }
+
+  /* Per-setting OpenType features (quoted tags — "calt" 1, not calt=1;
+     "prop" = proportional bolding, fixation-point prefix) */
+  .s-openbionicfade   { font-feature-settings: "calt" 1, "prop" 1, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-fade  { font-feature-settings: "calt" 1, "prop" 0, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-fast  { font-feature-settings: "calt" 0, "prop" 1, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-base  { font-feature-settings: "calt" 0, "prop" 0, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="site-title">Open<span class="s-fast">Bionic</span>Fade</span>
+    <a class="download-btn" href="https://github.com/Magid-William/OpenBionicFade/releases">Download</a>
+  </header>
+
+  <!-- 1. OpenBionicFade, light -->
+  <section class="setting s-openbionicfade">
+    <div class="label">1 · OpenBionicFade — silent fade + proportional fixation (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 2. Fade only, light -->
+  <section class="setting s-fade">
+    <div class="label">2 · Fade only (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 3. Fast only, light -->
+  <section class="setting s-fast">
+    <div class="label">3 · Fast only — fixation anchors only (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 4. Base, light -->
+  <section class="setting s-base">
+    <div class="label">4 · Base — no effects (light)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 5. OpenBionicFade, dark -->
+  <section class="setting s-openbionicfade dark">
+    <div class="label">5 · OpenBionicFade — silent fade + fixation anchors (dark)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 6. Base, dark -->
+  <section class="setting s-base dark">
+    <div class="label">6 · Base — no effects (dark)</div>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 7. Weights, light: fade + proportional fixation at every weight.
+       The fixation prefix is drawn 300 heavier than the base weight,
+       so its contrast narrows toward Black (900 = no heavier master). -->
+  <section class="setting s-openbionicfade">
+    <div class="label">7 · Weights — Thin (100) to Black (900), fade + fixation (light)</div>
+    <p class="phrase weight-row" style="font-weight: 100"><span class="weight-label">Thin 100</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 200"><span class="weight-label">ExtraLight 200</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 300"><span class="weight-label">Light 300</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 400"><span class="weight-label">Regular 400</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 500"><span class="weight-label">Medium 500</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 600"><span class="weight-label">SemiBold 600</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 700"><span class="weight-label">Bold 700</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 800"><span class="weight-label">ExtraBold 800</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 900"><span class="weight-label">Black 900</span><span class="weight-text">Knight signs virtue: quick fox jumps</span></p>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Manual exception patterns for the phonics engine
+always_fade:
+  - word: "knight"
+    indices: [0]  # fade 'k' initially
+  - word: "who"
+    indices: [1]  # fade 'h' after 'w'
+  - word: "what"
+    indices: [1]  # fade 'h'
+
+never_fade:
+  - word: "the"
+  - word: "a"
+  - word: "an"
+  - word: "and"
+  - word: "or"
+  - word: "but"
+  - names: true  # common proper names treated as exceptions

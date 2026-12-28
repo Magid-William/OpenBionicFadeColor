@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenBionicFadeColor — Tricolor Specimen</title>
+<style>
+  /* One face per weight, all under the same family name so CSS
+     font-weight selects the base weight. Regular keeps the historic
+     filename; the others insert -<Weight>. */
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 100; src: url('../build/fonts/OpenBionicFadeColor-web-Thin.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 200; src: url('../build/fonts/OpenBionicFadeColor-web-ExtraLight.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 300; src: url('../build/fonts/OpenBionicFadeColor-web-Light.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 400; src: url('../build/fonts/OpenBionicFadeColor-web.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 500; src: url('../build/fonts/OpenBionicFadeColor-web-Medium.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 600; src: url('../build/fonts/OpenBionicFadeColor-web-SemiBold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 700; src: url('../build/fonts/OpenBionicFadeColor-web-Bold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 800; src: url('../build/fonts/OpenBionicFadeColor-web-ExtraBold.ttf') format('truetype'); font-display: swap; }
+  @font-face { font-family: 'OpenBionicFadeColor'; font-weight: 900; src: url('../build/fonts/OpenBionicFadeColor-web-Black.ttf') format('truetype'); font-display: swap; }
+
+  /* CPAL: entry 0 = bionic prefix, 1 = rest of word, 2 = silent/fade.
+     Palette 0 (dark): 255,255,255 at 1.0 / 0.8 / 0.7.
+     Palette 1 (light): 30,30,30 at the same alphas. Override any
+     entry here to recolor that part without rebuilding the font. */
+  @font-palette-values --openbionicfade-color-dark {
+    font-family: 'OpenBionicFadeColor';
+    base-palette: 0;
+    override-colors:
+      0 rgb(255 255 255 / 1),
+      1 rgb(255 255 255 / 0.8),
+      2 rgb(255 255 255 / 0.7);
+  }
+  @font-palette-values --openbionicfade-color-light {
+    font-family: 'OpenBionicFadeColor';
+    base-palette: 1;
+    override-colors:
+      0 rgb(30 30 30 / 1),
+      1 rgb(30 30 30 / 0.8),
+      2 rgb(30 30 30 / 0.7);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  body {
+    font-family: 'OpenBionicFadeColor', sans-serif;
+    background: #f5f5f5;
+    color: #202020;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .setting {
+    padding: 48px 56px 56px;
+    font-palette: --openbionicfade-color-light;
+    border-bottom: 1px solid #ddd;
+  }
+  .setting.dark {
+    background: #111111;
+    color: #ffffff;
+    font-palette: --openbionicfade-color-dark;
+    border-bottom-color: #333;
+  }
+  .setting .label {
+    font-family: sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 28px;
+  }
+  .setting .phrase {
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.35;
+    margin: 0 0 20px;
+    overflow-wrap: break-word;
+  }
+  .setting .home {
+    font-size: clamp(40px, 5vw, 64px);
+  }
+  /* Weights rows form a table: fixed label column, aligned sample column. */
+  .weight-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .weight-label {
+    font-family: sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    flex: 0 0 200px;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .weight-text { min-width: 0; }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 56px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+    font-palette: --openbionicfade-color-light;
+  }
+  .site-title { font-size: 24px; }
+  .download-btn {
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    color: #f5f5f5;
+    background: #202020;
+    padding: 10px 22px;
+    border-radius: 999px;
+  }
+  .download-btn:hover { background: #000; }
+
+  /* Per-setting OpenType features (quoted tags — "calt" 1, not calt=1;
+     "prop" = proportional colored prefix, "fast" = first letter only) */
+  .s-full   { font-feature-settings: "calt" 1, "prop" 1, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-fade   { font-feature-settings: "calt" 1, "prop" 0, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-fast   { font-feature-settings: "calt" 0, "prop" 1, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-first  { font-feature-settings: "calt" 1, "prop" 0, "fast" 1, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+  .s-base   { font-feature-settings: "calt" 0, "prop" 0, "fast" 0, "kern" 1, "locl" 1, "liga" 0, "clig" 0; }
+</style>
+</head>
+<body>
+
+  <header class="site-header">
+    <span class="site-title">OpenBionicFadeColor</span>
+    <a class="download-btn" href="index.html">Bold version</a>
+  </header>
+
+  <!-- 1. Full tricolor, dark: prefix 1.0, rest 0.8, silent 0.7 (white) -->
+  <section class="setting s-full dark">
+    <div class="label">1 · Full tricolor, dark — prefix 255/1.0 · rest 255/0.8 · silent 255/0.7</div>
+    <p class="phrase home">home knight sign</p>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 2. Full tricolor, light: same alphas in 30,30,30 via palette 1 -->
+  <section class="setting s-full">
+    <div class="label">2 · Full tricolor, light — prefix 30/1.0 · rest 30/0.8 · silent 30/0.7</div>
+    <p class="phrase home">home knight sign</p>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+    <p class="phrase">PATIENCE is a virtue knight walk sign psychology</p>
+  </section>
+
+  <!-- 3. Fade + rest only, dark: no colored prefix -->
+  <section class="setting s-fade dark">
+    <div class="label">3 · Fade + rest only, dark (calt on, prop off)</div>
+    <p class="phrase home">home knight sign</p>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+  </section>
+
+  <!-- 4. Prefix + rest only, dark: no silent fade -->
+  <section class="setting s-fast dark">
+    <div class="label">4 · Prefix + rest only, dark (calt off, prop on)</div>
+    <p class="phrase home">home knight sign</p>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+  </section>
+
+  <!-- 5. First letter only + fade + rest, dark -->
+  <section class="setting s-first dark">
+    <div class="label">5 · First letter only + fade + rest, dark (calt + fast)</div>
+    <p class="phrase home">home knight sign</p>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+  </section>
+
+  <!-- 6. Base, dark: all features off, plain inherited color -->
+  <section class="setting s-base dark">
+    <div class="label">6 · Base, dark — no effects</div>
+    <p class="phrase home">home knight sign</p>
+    <p class="phrase">the quick brown fox jumps over the lazy dog</p>
+  </section>
+
+  <!-- 7. Weights, dark: full tricolor at every weight (no heavier master;
+       every part is the same weight, only the color/alpha differs) -->
+  <section class="setting s-full dark">
+    <div class="label">7 · Weights — Thin (100) to Black (900), full tricolor (dark)</div>
+    <p class="phrase weight-row" style="font-weight: 100"><span class="weight-label">Thin 100</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 200"><span class="weight-label">ExtraLight 200</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 300"><span class="weight-label">Light 300</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 400"><span class="weight-label">Regular 400</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 500"><span class="weight-label">Medium 500</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 600"><span class="weight-label">SemiBold 600</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 700"><span class="weight-label">Bold 700</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 800"><span class="weight-label">ExtraBold 800</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+    <p class="phrase weight-row" style="font-weight: 900"><span class="weight-label">Black 900</span><span class="weight-text">home knight sign virtue: quick fox jumps</span></p>
+  </section>
+
+</body>
+</html>

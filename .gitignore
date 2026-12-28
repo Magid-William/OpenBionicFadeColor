@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local scratch and debug scripts (not part of the project)
+check_*.py
+debug_*.py
+process_*.py
+prep_repo.py
+finalize.py
+download_*.py
+download_*.ps1
+test_*.py
+verify_*.py
+# ...but the real test suite under tests/ is tracked.
+!tests/test_*.py
+
+# Downloaded upstream archives. Get them again from the links in
+# README.md (Acknowledgment) if you need to rebuild the fonts.
+data/geist_fonts/
+data/geist_fonts_v2/
+data/CMUdict-master/
+
+# Source master fonts (SIL Open Font License). Download the Geist
+# weights to rebuild; built OpenBionicFade fonts are committed.
+build/fonts/Geist-*.ttf
+build/fonts/Geist\[wght\].ttf
+build/fonts/OpenBionicFade-Test.ttf
+build/fonts/OpenBionicFade*.woff2
+
+# Local proof renders. README images live in assets/.
+build/proofs/

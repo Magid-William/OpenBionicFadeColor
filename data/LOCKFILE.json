@@ -1,0 +1,28 @@
+{
+  "geist": {
+    "url": "https://github.com/edsa/geist-font",
+    "version": "unknown",
+    "sha256": "709ec0002a0d56678b72df0679e2fe05c1f9d4f5bd1fbecd65dfdaffdc9f49e7",
+    "note": "Geist Regular + Geist Bold v1.10.0 - downloaded and extracted",
+    "downloaded": true,
+    "extracted": true,
+    "font_files": [
+      "Geist-Regular.ttf",
+      "Geist-Bold.ttf"
+    ],
+    "notes": "Geist Regular + Geist Bold v1.10.0 from ZIP download"
+  },
+  "inter": {
+    "url": "https://github.com/rsms/inter",
+    "version": "unknown",
+    "sha256": "PENDING - download from upstream SIL OFL repository",
+    "note": "Inter variable font needed for alternate profile"
+  },
+  "cmudict": {
+    "url": "https://github.com/cmusphinx/cmudict",
+    "version": "0.7b",
+    "sha256": "fd1a4a40bf612a45d9e207ed633bf8c0238873291f774557ef14771099775c88",
+    "downloaded": true,
+    "note": "CMUdict 0.7b - downloaded from CMUdict-master.zip"
+  }
+}

@@ -1,0 +1,66 @@
+# Named output profiles and feature-tag maps
+profile_web:
+  name: "OpenBionicFade-Web"
+  ttf_output: "build/fonts/OpenBionicFade-web.ttf"
+  woff2_output: "build/fonts/OpenBionicFade-Web.woff2"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["fast", "prop"]  # fast = first letter only, prop = proportional
+    calt_only: false
+
+profile_desktop:
+  name: "OpenBionicFade"
+  ttf_output: "build/fonts/OpenBionicFade.ttf"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["calt (prop)", "fast", "prop"]  # prop FIX appended after silence calt lookups
+
+profile_fade_only:
+  name: "OpenBionicFadeFadeOnly"
+  ttf_output: "build/fonts/OpenBionicFadeFadeOnly.ttf"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: []  # no fixation
+
+profile_fast_only:
+  name: "OpenBionicFadeFastOnly"
+  ttf_output: "build/fonts/OpenBionicFadeFastOnly.ttf"
+  gsub_feature_map:
+    silence: []
+    fix: ["calt (prop)", "fast", "prop"]  # fixation only
+
+# Tricolor font: prefix colored instead of bolded. CPAL entries
+# 0 = bionic prefix, 1 = rest of word, 2 = silent/fade; palette 0 is
+# dark (255,255,255 @ 1.0/0.8/0.7), palette 1 is light (30,30,30).
+# No fix master is needed (all variants are COLR bases on the base outline).
+profile_color:
+  name: "OpenBionicFadeColor"
+  ttf_output: "build/fonts/OpenBionicFadeColor.ttf"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["calt (prop)", "fast", "prop"]  # prop colored .bionic, rest colored .rest
+
+profile_color_web:
+  name: "OpenBionicFadeColor-Web"
+  ttf_output: "build/fonts/OpenBionicFadeColor-web.ttf"
+  woff2_output: "build/fonts/OpenBionicFadeColor-Web.woff2"
+  gsub_feature_map:
+    silence: ["calt", "rclt"]
+    fix: ["fast", "prop"]  # fast/prop colored prefix; calt adds .rest coloring
+    calt_only: false
+
+# Base weights (Geist static masters). Mirrors WEIGHTS in
+# src/pipeline/build.py, the source of truth. Every profile can be built
+# at every weight; Regular keeps the historic filenames above, other
+# weights insert "-<Weight>" before the extension. The .fix glyphs come
+# from the master 300 heavier (fix_weight), capped at Black.
+weights:
+  Thin:       {us_weight_class: 100, fix_weight: "Regular"}
+  ExtraLight: {us_weight_class: 200, fix_weight: "Medium"}
+  Light:      {us_weight_class: 300, fix_weight: "SemiBold"}
+  Regular:    {us_weight_class: 400, fix_weight: "Bold"}
+  Medium:     {us_weight_class: 500, fix_weight: "ExtraBold"}
+  SemiBold:   {us_weight_class: 600, fix_weight: "Black"}
+  Bold:       {us_weight_class: 700, fix_weight: "Black"}
+  ExtraBold:  {us_weight_class: 800, fix_weight: "Black"}
+  Black:      {us_weight_class: 900, fix_weight: "Black"}  # no heavier master; fixation is a no-op

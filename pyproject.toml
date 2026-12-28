@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openbionicfade"
+version = "1.0.0"
+description = "Font generator with silent letters fading through COLR v0/CPAL and fixation anchors becoming bold"
+requires-python = ">=3.12"
+dependencies = [
+    "fonttools>=4.0",
+    "brotli",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

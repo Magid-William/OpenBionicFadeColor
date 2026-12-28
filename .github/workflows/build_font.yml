@@ -1,0 +1,74 @@
+name: Build Font
+
+on:
+  push:
+    branches: [ main, ci-fix ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Profile to build (web, desktop, fade_only, fast_only)'
+        default: 'web'
+        required: false
+      weight:
+        description: 'Weight to build (All builds every Geist weight)'
+        type: choice
+        options:
+          - All
+          - Thin
+          - ExtraLight
+          - Light
+          - Regular
+          - Medium
+          - SemiBold
+          - Bold
+          - ExtraBold
+          - Black
+        default: 'All'
+        required: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install package (editable)
+        run: |
+          pip install --upgrade setuptools>=64.0.0 wheel
+          pip install -e .
+      - name: Download Geist masters
+        run: |
+          curl -fL -o geist.zip https://github.com/vercel/geist-font/releases/download/v1.10.0/geist-font-v1.10.0.zip
+          unzip -q geist.zip -d geist_dl
+          mkdir -p build/fonts
+          for w in Thin ExtraLight Light Regular Medium SemiBold Bold ExtraBold Black; do
+            find geist_dl -name "Geist-$w.ttf" -exec cp {} build/fonts/ \;
+            test -s "build/fonts/Geist-$w.ttf"
+          done
+          ls -l build/fonts/
+      - name: Build fonts
+        env:
+          PROFILE_INPUT: ${{ inputs.profile }}
+          WEIGHT_INPUT: ${{ inputs.weight }}
+        run: |
+          profile="${PROFILE_INPUT:-web}"
+          weight="${WEIGHT_INPUT:-All}"
+          python -m pipeline build --profile "$profile" --weight "$weight"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openbionicfade-${{ inputs.profile || 'web' }}
+          if-no-files-found: error
+          path: |
+            build/fonts/OpenBionicFade*.ttf
+            build/fonts/*.woff2
+            build/fonts/OFL.txt
+            README.md
+            LICENSE
