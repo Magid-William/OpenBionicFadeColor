@@ -1,4 +1,4 @@
-<img width="248" height="37" alt="image" src="https://github.com/user-attachments/assets/48058b2b-5749-4fcd-b016-082de2f518e9" />
+# OpenBionicFadeColor
 
 ---
 
