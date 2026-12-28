@@ -2,21 +2,6 @@
 
 ---
 
-**OpenBionicFadeColor** is the tricolor variant in this repository:
-instead of bolding the fixation prefix, it colors each part of a word
-differently. For example, "home" shapes to `h.bionic o.bionic m.rest
-e.dim` — the prefix in CPAL entry 0, the rest of the word in entry 1,
-silent letters in entry 2. Baked palettes are dark
-(255,255,255 at 1.0 / 0.8 / 0.7) and light (30,30,30 at the same
-alphas); on the web each entry can be recolored with
-`@font-palette-values` (see `specimen/color.html`). Build it with:
-
-```sh
-python -m pipeline build --profile color        # desktop TTF
-python -m pipeline build --profile color_web    # web TTF + WOFF2
-python -m pipeline build --profile color --weight All
-```
-
 Open**Bio**nicFad*e* is a font for English text.  
 It shows silent letters in a pale color.  
 It bolds a fixation-point prefix of each word, following the length-dependent
@@ -27,6 +12,28 @@ letters bold the first 25; see the [source table](https://github.com/Gumball12/t
 Copy and search give the exact text that you type.  
 
 Letter widths do not change.  
+
+## OpenBionicFadeColor (tricolor)
+
+**OpenBionicFadeColor** is the tricolor variant in this repository:
+instead of bolding the fixation prefix, it colors each part of a word
+differently. For example, "home" shapes to `h.bionic o.bionic m.rest
+e.dim` — the prefix in CPAL entry 0, the rest of the word in entry 1,
+silent letters in entry 2. Baked palettes are dark
+(255,255,255 at 1.0 / 0.8 / 0.7) and light (30,30,30 at the same
+alphas); on the web each entry can be recolored with
+`@font-palette-values` (see `specimen/color.html`, which includes live
+color pickers for all three parts). Build it with:
+
+```sh
+python -m pipeline build --profile color        # desktop TTF
+python -m pipeline build --profile color_web    # web TTF + WOFF2
+python -m pipeline build --profile color --weight All
+```
+
+![OpenBionicFadeColor in dark mode](assets/openbionicfade-color-dark.jpg)
+
+![OpenBionicFadeColor in light mode](assets/openbionicfade-color-light.jpg)
 
 ![OpenBionicFade in light mode](assets/openbionicfade-light.jpg)
 
